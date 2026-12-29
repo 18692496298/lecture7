@@ -16,6 +16,7 @@ class AppSkeleton extends StatelessWidget {
       theme: ThemeData(
         colorSchemeSeed: Colors.teal,
         useMaterial3: true,
+        fontFamily: 'AppCJK',
       ),
       // 命名路由表（不少于 4 条，全部命名式）
       routes: {

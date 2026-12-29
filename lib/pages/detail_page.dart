@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../data/books.dart';
 import '../models/book.dart';
 
 class DetailPage extends StatelessWidget {
@@ -7,7 +8,8 @@ class DetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // 接收 ListPage 传来的强类型 Book（去程带货）
-    final book = ModalRoute.of(context)!.settings.arguments as Book;
+    // 若直接把 /detail 当初始路由打开（没有参数），用第一条数据兜底，避免空指针
+    final book = ModalRoute.of(context)!.settings.arguments as Book? ?? kBooks.first;
 
     return Scaffold(
       appBar: AppBar(
