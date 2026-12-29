@@ -1,5 +1,5 @@
 name: app_skeleton
-description: "A new Flutter project."
+description: "课堂作业七 · app_skeleton 三页闭环（首页网格 → 分类列表 → 详情）"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -56,6 +56,13 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  # 内置中文字体子集（仅包含本工程用到的字符，约 77KB）
+  # Web 端 CanvasKit 按需下载中文字体，离线或字体 CDN 不稳定时会缺字，内置后显示稳定
+  fonts:
+    - family: AppCJK
+      fonts:
+        - asset: assets/fonts/app_cjk.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:
