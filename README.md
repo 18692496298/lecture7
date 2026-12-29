@@ -10,6 +10,7 @@
 | 首页 `/` | 3 列分类宫格，点击进列表；顶部横幅显示列表页回传的结果 | `GridView.count`、`Expanded`、`pushNamed` + `await` 接返回值 |
 | 列表页 `/list` | 该分类下的书籍列表，上拉自动追加 20 条，加载完显示「到底啦」 | `ListView.builder`、`ScrollController` 监听、哨兵标记分页 |
 | 详情页 `/detail` | 展示书名、作者、价格、借阅次数、编号 | `ModalRoute.of(context)!.settings.arguments as Book` 接参 |
+| 关于页 `/about` | 工程说明：数据量、路由表清单、作业要点对应 | 第 4 条独立命名路由，从首页 AppBar 信息按钮进入 |
 
 交互补充：列表页**长按**任意一本书 → 底部弹层选「仅看高借阅量」→ `Navigator.pop` 把结果带回首页并显示在顶部横幅（验证回程带货）。
 
@@ -18,18 +19,19 @@
 ```
 lecture7/
 ├── lib/
-│   ├── main.dart                 # MaterialApp + routes 命名路由表（4 条）
+│   ├── main.dart                 # MaterialApp + routes 命名路由表（5 条）
 │   ├── models/book.dart          # Book 强类型模型（路由 arguments 用）
 │   ├── data/books.dart           # 8 分类 × 25 本 = 200 条模拟数据
 │   ├── pages/
 │   │   ├── home_page.dart        # 首页 GridView + 接收 pop 返回值
 │   │   ├── list_page.dart        # 列表 ListView.builder + 分页 + pop 带回
-│   │   └── detail_page.dart      # 详情页接参展示
+│   │   ├── detail_page.dart      # 详情页接参展示
+│   │   └── about_page.dart       # 关于页（第 4 条独立路由）
 │   └── widgets/
 │       ├── book_tile.dart        # 复用组件 1（数据进参 + onTap 回调 + dense 样式开关）
 │       └── category_tile.dart    # 复用组件 2（分类名 + 图标 + 颜色 + onTap）
 ├── assets/fonts/app_cjk.ttf      # 中文字体子集（约 77KB，见下方说明）
-├── test/widget_test.dart         # 4 个 widget 测试：宫格 / 三页闭环 / 分页 / 回传
+├── test/widget_test.dart         # 5 个 widget 测试：宫格 / 三页闭环 / 分页 / 关于页 / 回传
 ├── shots/                        # 运行截图与验证输出（证据）
 └── progress.md                   # 进度报告七（与提交到雨课堂的内容一致）
 ```
@@ -54,9 +56,10 @@ flutter test              # 期望：All tests passed!
 ```dart
 routes: {
   '/': (context) => const HomePage(),
-  '/home': (context) => const HomePage(),   // 主入口别名
-  '/list': (context) => const ListPage(),   // 分类列表
-  '/detail': (context) => const DetailPage(), // 详情
+  '/home': (context) => const HomePage(),      // 主入口别名
+  '/list': (context) => const ListPage(),       // 分类列表
+  '/detail': (context) => const DetailPage(),   // 详情
+  '/about': (context) => const AboutPage(),     // 关于页
 }
 ```
 
@@ -82,6 +85,6 @@ Web 端（CanvasKit）的中文字体是按需从 CDN 下载的子集，网络�
 |---|---|
 | 案例复现 app_skeleton 三页闭环 | `pages/` 三个页面 + `main.dart` 路由表 |
 | 列表分页模拟（builder + 上拉加载） | `list_page.dart` 的 `_loadMore()` / `_onScroll()` |
-| 命名路由表（≥4 条） | `main.dart` 的 `routes` |
+| 命名路由表（≥4 条） | `main.dart` 的 `routes`（5 条） |
 | 参数与返回值 | `pushNamed(arguments: Book)` / `await` + `pop(result)` |
 | 组件抽取（≥2 个参数化组件） | `widgets/book_tile.dart`、`widgets/category_tile.dart` |

@@ -1,6 +1,6 @@
 ﻿== flutter analyze ==
 flutter : Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
-所在位置 行:15 字符: 2383
+所在位置 行:15 字符: 2469
 + ... lyze ==" | Out-File -Encoding utf8 $out; flutter analyze 2>&1 | Out-S ...
 +                                              ~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (Flutter assets ...st this source!:String) [], RemoteException
@@ -23,11 +23,11 @@ Got dependencies!
 11 packages have newer versions incompatible with dependency constraints.
 Try `flutter pub outdated` for more information.
 Analyzing lecture7...                                           
-No issues found! (ran in 3.6s)
+No issues found! (ran in 2.3s)
 
 == flutter test ==
 flutter : Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
-所在位置 行:15 字符: 2508
+所在位置 行:15 字符: 2594
 + ... test ==" | Add-Content -Encoding utf8 $out; flutter test 2>&1 | Out-S ...
 +                                                 ~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (Flutter assets ...st this source!:String) [], RemoteException
@@ -52,7 +52,8 @@ Try `flutter pub outdated` for more information.
 00:00 +0: loading D:/姚文婷/作业文件夹/lecture7/test/widget_test.dart
 00:00 +0: 首页渲染分类宫格（GridView.count 三列）
 00:00 +1: 首页 → 列表 → 详情 三页闭环，详情参数正确
-00:02 +2: 分页模拟：滚到底自动追加 20 条，加载完毕显示"到底啦"
-00:02 +3: 回程带货：列表长按选择后把结果 pop 回首页
-00:03 +4: All tests passed!
+00:01 +2: 分页模拟：滚到底自动追加 20 条，加载完毕显示"到底啦"
+00:01 +3: 命名路由表：首页信息按钮进关于页
+00:02 +4: 回程带货：列表长按选择后把结果 pop 回首页
+00:02 +5: All tests passed!
 

@@ -26,7 +26,7 @@
 - 编辑器 / AI 工具：TraeCode（Trae CN，内置 AI 助手）
 - 运行目标：Web（`flutter build web` + Edge 无头截图验证），开发时用 `flutter run -d chrome`
 - 依赖镜像：`storage.flutter-io.cn`（国内网络下 pub 与 engine 资源走镜像）
-- 验证手段：`flutter analyze`（0 issue）、`flutter test`（4 个 widget 测试全绿）、真实浏览器渲染截图
+- 验证手段：`flutter analyze`（0 issue）、`flutter test`（5 个 widget 测试全绿）、真实浏览器渲染截图
 
 ## 三、过程记录
 
@@ -35,8 +35,8 @@
 3. 写 `pages/home_page.dart`：`GridView.count(crossAxisCount: 3)` 铺分类；点击走 `Navigator.pushNamed(context, '/list', arguments: category)`，并用 `await` 接返回值，显示在顶部横幅。
 4. 写 `pages/list_page.dart`：`ListView.builder` + `ScrollController` 监听，滚到离底 100px 触发 `_loadMore()`，每次 `skip/take` 追加 20 条；末尾放"哨兵项"（转圈 / 上拉加载更多 / 到底啦）。
 5. 写 `pages/detail_page.dart`：`ModalRoute.of(context)!.settings.arguments as Book` 接参，展示价格、借阅次数、编号。
-6. 在 `main.dart` 里集中注册路由表（`/`、`/home`、`/list`、`/detail`），加 `onGenerateRoute` 兜底提示未注册路由。
-7. 补 `test/widget_test.dart` 四个测试：宫格渲染、三页闭环、分页到底、回传值生效。
+6. 在 `main.dart` 里集中注册路由表（`/`、`/home`、`/list`、`/detail`、`/about`），加 `onGenerateRoute` 兜底提示未注册路由；另做一个独立的"关于页"挂 `/about`，把数据量和路由表清单列出来，答辩时对着讲。
+7. 补 `test/widget_test.dart` 五个测试：宫格渲染、三页闭环、分页到底、关于页跳转、回传值生效。
 8. 打包 Web 做真机（浏览器）验证并截图；期间踩到中文路径导致 shader 编译失败、Web 端中文缺字等环境问题，逐一处理（见第六节）。
 9. 分批提交：脚手架 → 组件 → 三页 → 分页/回传 → 测试与证据，共 5 次提交。
 
@@ -50,14 +50,15 @@ routes: {
   '/home': (context) => const HomePage(),        // 主入口别名
   '/list': (context) => const ListPage(),        // 分类列表页
   '/detail': (context) => const DetailPage(),    // 详情页
+  '/about': (context) => const AboutPage(),      // 关于页
 },
 onGenerateRoute: (settings) => MaterialPageRoute(builder: (ctx) {
   return Scaffold(body: Center(child: Text('未注册路由：${settings.name}')));
 }),
 ```
 
-第 1~5 行：四个路径全部命名式注册，页面之间不再写 `MaterialPageRoute`。
-第 6~9 行：`onGenerateRoute` 只在路由没注册时触发，拼错路径会落在提示页而不是直接白屏崩掉。
+第 1~6 行：五个路径全部命名式注册，页面之间不再写 `MaterialPageRoute`。
+第 7~9 行：`onGenerateRoute` 只在路由没注册时触发，拼错路径会落在提示页而不是直接白屏崩掉。
 
 ### (2) 去程带货 + 回程带货（本人改写，AI 给了初稿）
 
@@ -125,10 +126,10 @@ class BookTile extends StatelessWidget {
 | 三页跳转闭环 | 通过：首页 → 列表 → 详情 → 返回列表 → 返回首页，无异常 | `shots/01`、`shots/02`、`shots/03`；测试「首页 → 列表 → 详情 三页闭环」 |
 | 详情参数正确 | 通过：点第 1 本进详情，书名 / 作者 / 价格 / 借阅次数 / 编号与列表一致 | `shots/03-详情页参数.png` |
 | 列表分页 | 通过：首屏 20 条，滚到底追加剩余 5 条后显示"到底啦 ✨" | 测试「分页模拟」；`shots/02` |
-| 命名路由表 ≥4 条 | 通过：`/`、`/home`、`/list`、`/detail` 四条 | `lib/main.dart` |
+| 命名路由表 ≥4 条 | 通过：`/`、`/home`、`/list`、`/detail`、`/about` 五条，其中 `/about` 是独立页面不是别名 | `lib/main.dart`、`shots/04-关于页.png` |
 | 参数与返回值 | 通过：去程 `Book` 强类型；回程长按弹层选择后首页横幅显示"← 列表页回传：高借阅过滤(小说文学)" | 测试「回程带货」 |
-| 静态检查 | 通过：`flutter analyze` → `No issues found!` | `shots/04-静态检查与测试.txt` |
-| 单元测试 | 通过：`flutter test` → `All tests passed!`（4/4） | `shots/04-静态检查与测试.txt` |
+| 静态检查 | 通过：`flutter analyze` → `No issues found!` | `shots/05-静态检查与测试.txt` |
+| 单元测试 | 通过：`flutter test` → `All tests passed!`（5/5） | `shots/05-静态检查与测试.txt` |
 
 ## 六、问题与调试
 
@@ -175,7 +176,8 @@ AI 的产出全部经过"跑一遍 + 测试断言 + 截图"三步验证才留下
 | `shots/01-首页分类宫格.png` | 首页 3 列分类宫格，8 个分类（浏览器 1100×800 实拍） |
 | `shots/02-分类列表与分页.png` | 点"小说文学"后的列表页，卡片含封面、作者、借阅次数、价格 |
 | `shots/03-详情页参数.png` | 详情页展示《示例书名 1》的价格 ¥18.00、借阅 0 次、编号 #0001，证明 arguments 收到的是同一个对象 |
-| `shots/04-静态检查与测试.txt` | `flutter analyze` 输出 `No issues found!`；`flutter test` 输出 `All tests passed!`（4/4） |
+| `shots/04-关于页.png` | 关于页（`/about`）列出 5 条命名路由与数据量，证明路由表集中注册 |
+| `shots/05-静态检查与测试.txt` | `flutter analyze` 输出 `No issues found!`；`flutter test` 输出 `All tests passed!`（5/5） |
 | `git log --oneline` | 提交记录见仓库首页，5 次提交对应 README / 组件 / 三页 / 分页回传 / 测试证据 |
 
 ## 九、自评
@@ -184,11 +186,11 @@ AI 的产出全部经过"跑一遍 + 测试断言 + 截图"三步验证才留下
 |---|---|---|
 | 案例复现 app_skeleton | 完成 | 三页闭环、返回正常、详情参数正确，有截图与测试双重证据 |
 | 列表分页模拟 | 完成 | `ListView.builder` + 哨兵标记，每次追加 20 条，到底提示"到底啦" |
-| 命名路由表 | 完成 | 4 条，全部命名式，另有 `onGenerateRoute` 兜底 |
+| 命名路由表 | 完成 | 5 条，全部命名式，其中 `/about` 是独立页面，另有 `onGenerateRoute` 兜底 |
 | 参数与返回值 | 完成 | 去程 `Book` 强类型，回程 `pop` + `await` 在首页横幅生效 |
 | 组件抽取 | 完成 | `BookTile`、`CategoryTile` 两个参数化组件 |
 | AI 使用标注 | 完成 | 第七节逐条列出用途、指令、输出与验证方式 |
-| 代码质量 | 完成 | `flutter analyze` 0 issue，4 个 widget 测试全绿 |
+| 代码质量 | 完成 | `flutter analyze` 0 issue，5 个 widget 测试全绿 |
 | 不足 | — | 数据是内存里的假数据，刷新即重置；分页用 200ms 延迟模拟，没有真实网络请求（第 11 课接接口再补） |
 
 ## 十、一句话收获与下一步计划
