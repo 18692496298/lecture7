@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'pages/about_page.dart';
 import 'pages/home_page.dart';
 import 'pages/list_page.dart';
 import 'pages/detail_page.dart';
@@ -24,6 +25,7 @@ class AppSkeleton extends StatelessWidget {
         '/home': (context) => const HomePage(),        // 主入口别名
         '/list': (context) => const ListPage(),         // 分类列表页
         '/detail': (context) => const DetailPage(),     // 详情页
+        '/about': (context) => const AboutPage(),       // 关于页
       },
       // 兜底路由，拼写错了先给个提示页面
       onGenerateRoute: (settings) => MaterialPageRoute(builder: (ctx) {

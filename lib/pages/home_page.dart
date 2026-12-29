@@ -46,6 +46,13 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: const Text('📚 app_skeleton · 首页'),
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: '关于本工程',
+            onPressed: () => Navigator.pushNamed(context, '/about'),
+          ),
+        ],
       ),
       body: Column(
         children: [

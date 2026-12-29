@@ -62,6 +62,17 @@ void main() {
     expect(find.text('小说文学·《示例书名 25》'), findsOneWidget);
   });
 
+  testWidgets('命名路由表：首页信息按钮进关于页', (tester) async {
+    await tester.pumpWidget(const AppSkeleton());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.info_outline));
+    await tester.pumpAndSettle();
+
+    expect(find.text('关于本工程'), findsOneWidget);
+    expect(find.text('/about'), findsOneWidget);
+  });
+
   testWidgets('回程带货：列表长按选择后把结果 pop 回首页', (tester) async {
     await tester.pumpWidget(const AppSkeleton());
     await tester.pumpAndSettle();
